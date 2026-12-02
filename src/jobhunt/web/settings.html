@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobHunt · settings</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>job<span>Hunt</span></h1>
+  <nav><a href="/">Jobs</a><a href="/me">My matches</a><a href="/profile">Profile</a><a href="/companies">Companies</a><a href="/contacts">Contacts</a><a href="/settings" aria-current="page">Settings</a></nav>
+</header>
+<main class="narrow">
+  <p class="lead">Optional alerts come to you only. jobHunt never emails or messages your contacts. While the app is open it re-checks job boards on the schedule below. The first check of a company is a baseline: only roles that appear later raise an alert.</p>
+  <form id="form">
+    <label for="notify_channel">Alerts</label>
+    <select id="notify_channel" name="notify_channel">
+      <option value="console">Keep them in the app log</option>
+      <option value="email">Email me</option>
+      <option value="slack">Slack webhook</option>
+    </select>
+    <label for="notify_to">Send alerts to</label>
+    <input id="notify_to" name="notify_to" type="email" placeholder="you@example.com">
+    <label for="notify_from">From address</label>
+    <input id="notify_from" name="notify_from" placeholder="jobhunt@localhost">
+    <label for="smtp_url">Email server</label>
+    <input id="smtp_url" name="smtp_url" placeholder="smtp://user:password@smtp.example.com:587" autocomplete="off">
+    <div class="hint">Use smtp:// for port 587 or smtps:// for port 465. Percent-encode unusual characters in the password.</div>
+    <label for="slack_webhook_url">Slack webhook</label>
+    <input id="slack_webhook_url" name="slack_webhook_url" placeholder="https://hooks.slack.com/services/…" autocomplete="off">
+    <label for="sync_interval_minutes">Re-check every (minutes)</label>
+    <input id="sync_interval_minutes" name="sync_interval_minutes" type="number" min="0" max="10080" step="1">
+    <div class="hint">0 means only when you press “Check for jobs”. A new schedule applies the next time the current wait finishes, or the next time you open jobHunt.</div>
+    <button class="primary" type="submit">Save settings</button>
+  </form>
+  <div id="result" class="msg" role="status"></div>
+  <h2>On this computer</h2>
+  <p class="lead" id="about">Loading…</p>
+  <button id="quit" hidden>Quit jobHunt</button>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/settings.js"></script>
+</body>
+</html>
